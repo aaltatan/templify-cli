@@ -1,25 +1,27 @@
 """The templify command line application."""
 
 import json
-from datetime import date, datetime
 from pathlib import Path
 from typing import Annotated, Any, NoReturn
 
 import typer
 from jinja2 import TemplateError
-from pyrecords import Data, filter_data, get_compiler, readers, rules
-from pyspecification import get_expression_json_schema
+from pyrecords import Data, filter_data, get_compiler, readers
 from rich.console import Console
 from rich.markup import escape
 from rich.progress import track
 from rich.table import Table
-from schemify import ask_data, ask_list, check_value
+from schemify import ask_data, ask_list
 from schemify.cli.dependencies.schema import ask_or_abort
+from templify.environment import catalog, describe
+from templify.filters import filter_rules
+from templify.stores import InvalidRecordsError, records_from_rows
+from templify.writers import InvalidOutputError, write_multiple, write_single
 from typer_di import TyperDI
 from typer_swissknife import add_typer, command
 
-from templify.cli.dependencies.console import ConsoleDI
-from templify.cli.dependencies.data import (
+from templify_cli.dependencies.console import ConsoleDI
+from templify_cli.dependencies.data import (
     DataDI,
     FilterSchemaDI,
     Mode,
@@ -27,10 +29,8 @@ from templify.cli.dependencies.data import (
     filter_errors,
     read_data_file,
 )
-from templify.cli.dependencies.store import SchemaStoreDI, store_errors
-from templify.cli.dependencies.template import OutputDirDI, TemplateDI
-from templify.environment import catalog, describe
-from templify.writers import InvalidOutputError, write_multiple, write_single
+from templify_cli.dependencies.store import SchemaStoreDI, store_errors
+from templify_cli.dependencies.template import OutputDirDI, TemplateDI
 
 from .help import RENDER_HELP_TEXT
 
@@ -141,19 +141,9 @@ def render(  # noqa: PLR0913, PLR0917
 def filters(console: ConsoleDI) -> None:
     """List the filter rules, their arguments and description."""
     table = Table("Rule", "Arguments", "Description", box=None, header_style="bold")
-    expressions = get_expression_json_schema(rules.rules)["$defs"]["expression"]["oneOf"]
 
-    for expression in expressions:
-        if "name" not in expression.get("properties", {}):
-            continue  # the all / any wrapper, not a rule
-
-        properties = expression["properties"]
-        arguments = properties["kwargs"]["properties"].items()
-        table.add_row(
-            properties["name"]["const"],
-            escape(", ".join(f"{name}: {_type_name(schema)}" for name, schema in arguments)),
-            expression.get("description", ""),
-        )
+    for rule in filter_rules():
+        table.add_row(rule.name, escape(", ".join(rule.arguments)), rule.description)
 
     console.print(table)
 
@@ -319,24 +309,11 @@ def store_import(
     ],
 ) -> None:
     """Add every row of a data file, or none if one row does not match the schema."""
-    properties = target.schema.get("properties") or {}
-    records = [
-        {
-            key: _json_value(value, properties[key])
-            for key, value in row.items()
-            if key in properties and value is not None  # an empty cell is a missing value
-        }
-        for row in read_data_file(readers, file)
-    ]
-    errors = [
-        f"Row {idx}: {error}"
-        for idx, record in enumerate(records, start=1)
-        if (error := check_value(target.schema, record)) is not None
-    ]
-
-    if errors:
-        msg = "Nothing imported, rows not matching the schema:\n" + "\n".join(errors)
-        raise typer.BadParameter(msg)
+    try:
+        records = records_from_rows(target.schema, read_data_file(readers, file))
+    except InvalidRecordsError as e:
+        msg = "Nothing imported, rows not matching the schema:\n" + "\n".join(e.errors)
+        raise typer.BadParameter(msg) from e
 
     with store_errors():
         ids = target.store.add(records)
@@ -372,17 +349,6 @@ def store_export(
     console.print(f"[green]Exported {len(ids)} records to:[/] {destination}")
 
 
-def _json_value(value: Any, schema: dict[str, Any]) -> Any:
-    """Turn a date read from Excel into the ISO text the schema validates."""
-    if isinstance(value, datetime) and schema.get("format") == "date":
-        return value.date().isoformat()
-
-    if isinstance(value, date):  # datetime too
-        return value.isoformat()
-
-    return value
-
-
 def _print_records(console: Console, records: Data) -> None:
     if not records:
         console.print("[yellow]No records[/]")
@@ -405,17 +371,6 @@ def _cell(value: Any) -> str:
         return json.dumps(value, ensure_ascii=False)
 
     return str(value)
-
-
-def _type_name(schema: dict[str, Any]) -> str:
-    """Return a short type name for a json schema: `string`, `date`, `list[string]`, ..."""
-    if schema.get("type") == "array":
-        return f"list[{_type_name(schema.get('items', {}))}]"
-
-    if "anyOf" in schema:
-        return " | ".join(dict.fromkeys(_type_name(option) for option in schema["anyOf"]))
-
-    return schema.get("format") or schema.get("type") or "any"
 
 
 def _check_mode_options(

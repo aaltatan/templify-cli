@@ -9,9 +9,9 @@ import openpyxl
 import pytest
 from jinja2 import TemplateError
 from jinja2.sandbox import ImmutableSandboxedEnvironment
-
-from templify.cli.cli import _namespaces
 from templify.environment import describe, environment
+
+from templify_cli.cli import _namespaces
 
 from .conftest import MakeFile, read_docx
 from .test_cli import invoke

@@ -14,25 +14,23 @@ Coverage (lines and branches) is printed after every test run.
 
 ## Project structure
 
+The domain (writers, stores, the Jinja environment, filter rules) lives in the
+[`templify-core`](https://pypi.org/project/templify-core/) package (imported as `templify`), shared with the web app. This
+repository is only the command line on top of it.
+
 ```text
-src/templify/
-├── environment.py       # the sandboxed Jinja environment with jinja-types
-├── writers.py           # Writer protocol, WriterRegistry, Docx/Text/Json writers,
-│                        #   write_single / write_multiple, file naming
-├── stores.py            # Store protocol, StoreRegistry, sqlite/xlsx/json/jsonl stores
-└── cli/
-    ├── cli.py           # the commands
-    ├── help.py          # long --help texts
-    └── dependencies/
-        ├── data.py      # -d, --order, --filter, --group-by pipeline
-        ├── store.py     # -s + store PATH, store error reporting
-        ├── template.py  # -t (picks the writer) and -o
-        └── console.py   # rich console
+src/templify_cli/
+├── cli.py               # the commands
+├── help.py              # long --help texts
+└── dependencies/
+    ├── data.py          # -d, --order, --filter, --group-by pipeline
+    ├── store.py         # -s + store PATH, store error reporting
+    ├── template.py      # -t (picks the writer) and -o
+    └── console.py       # rich console
 examples/                # data and templates used by every command in the docs
 tests/
-├── test_writers.py
-├── test_stores.py
 ├── test_cli.py          # end-to-end user scenarios
+├── test_environment.py  # templates rendered through the CLI
 └── test_docs.py         # runs every command in the docs
 ```
 

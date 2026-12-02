@@ -13,17 +13,15 @@ import typer
 from pyrecords import Data
 from schemify import Schema
 from schemify.cli.dependencies.schema import load_schema
-from typer_di import Depends
-
+from templify import stores as domain
 from templify.stores import (
     RecordNotFoundError,
     Store,
     StoreError,
     StoreExtensionNotSupportedError,
-    columns_from_schema,
     stores,
-    table_name,
 )
+from typer_di import Depends
 
 
 @dataclass(frozen=True)
@@ -47,7 +45,7 @@ def open_store(schema: Schema, schema_path: Path, path: Path) -> Store:
 
     """
     try:
-        return stores.create(path, table_name(schema, schema_path), columns_from_schema(schema))
+        return domain.open_store(schema, schema_path, path)
     except (StoreExtensionNotSupportedError, StoreError) as e:
         raise typer.BadParameter(str(e)) from e
 

@@ -13,7 +13,7 @@ import questionary
 from pyrecords import rules
 from typer.testing import CliRunner
 
-from templify.cli.cli import app, main
+from templify_cli.cli import app, main
 
 from .conftest import MakeFile, read_docx
 

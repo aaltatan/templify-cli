@@ -32,10 +32,10 @@ from pyspecification import (
 )
 from schemify import Schema, ask_data, ask_list
 from schemify.cli.dependencies.schema import ask_or_abort, load_schema
+from templify.stores import get_many
 from typer_di import Depends
 
-from templify.cli.dependencies.store import open_store, store_errors
-from templify.stores import get_many
+from templify_cli.dependencies.store import open_store, store_errors
 
 type Mode = Literal["single", "each", "object"]
 """How `render` writes: all rows in one file, one file per row, or one object in one file."""

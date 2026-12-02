@@ -34,18 +34,20 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "docxtpl>=0.20.2",
-    "jinja-types>=0.2.0",
     "jinja2>=3.1.6",
-    "openpyxl>=3.1.5",
     "pyrecords>=0.2.0",
     "pyspecification>=4.1.1",
     "rich>=15.0.0",
     "schemify-cli>=0.5.1",
+    "templify-core>=0.1.0",
     "typer>=0.29.2",
     "typer-di>=0.1.5",
     "typer-swissknife>=0.2.0",
 ]
+
+[tool.uv.sources]
+# shortcut: local checkout until templify-core is on PyPI, drop this before publishing
+templify-core = { path = "../../python-packages/templify", editable = true }
 
 [project.urls]
 Homepage = "https://github.com/aaltatan/templify"
@@ -54,14 +56,11 @@ Repository = "https://github.com/aaltatan/templify"
 Issues = "https://github.com/aaltatan/templify/issues"
 
 [project.scripts]
-templify = "templify.cli.cli:main"
+templify = "templify_cli.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
-
-[tool.uv.build-backend]
-module-name = "templify"
 
 [dependency-groups]
 dev = ["devtools>=0.13.0", "mypy>=2.4.1", "pytest>=9.2.0", "pytest-cov>=7.1.0", "ruff>=0.17.4", "types-openpyxl"]
@@ -73,7 +72,7 @@ docs = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source = ["templify"]
+source = ["templify_cli"]
 branch = true
 
 [tool.coverage.report]
@@ -116,5 +115,5 @@ ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
 # filter rules compare untyped column values; the decorators come from untyped libraries
-module = ["templify.cli.cli"]
+module = ["templify_cli.cli"]
 disable_error_code = ["no-any-return", "untyped-decorator"]

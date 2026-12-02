@@ -1678,14 +1678,12 @@ name = "templify-cli"
 version = "0.7.5"
 source = { editable = "." }
 dependencies = [
-    { name = "docxtpl" },
-    { name = "jinja-types" },
     { name = "jinja2" },
-    { name = "openpyxl" },
     { name = "pyrecords" },
     { name = "pyspecification" },
     { name = "rich" },
     { name = "schemify-cli" },
+    { name = "templify-core" },
     { name = "typer" },
     { name = "typer-di" },
     { name = "typer-swissknife" },
@@ -1706,14 +1704,12 @@ docs = [
 
 [package.metadata]
 requires-dist = [
-    { name = "docxtpl", specifier = ">=0.20.2" },
-    { name = "jinja-types", specifier = ">=0.2.0" },
     { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "openpyxl", specifier = ">=3.1.5" },
     { name = "pyrecords", specifier = ">=0.2.0" },
     { name = "pyspecification", specifier = ">=4.1.1" },
     { name = "rich", specifier = ">=15.0.0" },
     { name = "schemify-cli", specifier = ">=0.5.1" },
+    { name = "templify-core", editable = "../../python-packages/templify" },
     { name = "typer", specifier = ">=0.29.2" },
     { name = "typer-di", specifier = ">=0.1.5" },
     { name = "typer-swissknife", specifier = ">=0.2.0" },
@@ -1729,6 +1725,41 @@ dev = [
     { name = "types-openpyxl" },
 ]
 docs = [{ name = "mkdocs-material", specifier = ">=9.8.2" }]
+
+[[package]]
+name = "templify-core"
+version = "0.1.0"
+source = { editable = "../../python-packages/templify" }
+dependencies = [
+    { name = "docxtpl" },
+    { name = "jinja-types" },
+    { name = "jinja2" },
+    { name = "jsonschema" },
+    { name = "openpyxl" },
+    { name = "pyrecords" },
+    { name = "pyspecification" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "docxtpl", specifier = ">=0.20.2" },
+    { name = "jinja-types", specifier = ">=0.2.0" },
+    { name = "jinja2", specifier = ">=3.1.6" },
+    { name = "jsonschema", specifier = ">=4.26.0" },
+    { name = "openpyxl", specifier = ">=3.1.5" },
+    { name = "pyrecords", specifier = ">=0.2.0" },
+    { name = "pyspecification", specifier = ">=4.1.1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=2.4.1" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "python-docx" },
+    { name = "ruff", specifier = ">=0.17.4" },
+    { name = "types-jsonschema" },
+    { name = "types-openpyxl" },
+]
 
 [[package]]
 name = "typer"

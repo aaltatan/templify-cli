@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from templify.cli.cli import app
+from templify_cli.cli import app
 
 ROOT = Path(__file__).parent.parent
 

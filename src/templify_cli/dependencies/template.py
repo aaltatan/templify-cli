@@ -6,10 +6,9 @@ from typing import Annotated
 
 import typer
 from jinja2 import TemplateError
-from typer_di import Depends
-
 from templify.environment import describe
 from templify.writers import TemplateExtensionNotSupportedError, Writer, writers
+from typer_di import Depends
 
 # -----------------------
 # template

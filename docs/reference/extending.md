@@ -18,7 +18,7 @@ def read_csv(filepath: Path) -> Data:
 
 ## A new template format
 
-`src/templify/writers.py`: a class built from the template path that implements the `Writer` protocol, i.e. a `write(context, filepath)` method.
+`templify/writers.py` (in the `templify` package): a class built from the template path that implements the `Writer` protocol, i.e. a `write(context, filepath)` method.
 
 ```python
 class Writer(Protocol):
@@ -49,7 +49,7 @@ A format that needs validation can extend `TextWriter` and override `render`, th
 
 ## A new store
 
-`src/templify/stores.py`: a class built from `(path, table, columns)` that implements the `Store` protocol (`init`, `add`, `all`, `get`, `update`, `delete`, `migrate`), registered on `stores`. `columns` are `Column(name, type, format)` from the schema's top-level properties. File-based stores can extend `_FileStore` and only read and save the rows, the way `JsonStore` does:
+`templify/stores.py` (in the `templify` package): a class built from `(path, table, columns)` that implements the `Store` protocol (`init`, `add`, `all`, `get`, `update`, `delete`, `migrate`), registered on `stores`. `columns` are `Column(name, type, format)` from the schema's top-level properties. File-based stores can extend `_FileStore` and only read and save the rows, the way `JsonStore` does:
 
 ```python
 @stores.store("csv")
