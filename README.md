@@ -1045,7 +1045,7 @@ def read_csv(filepath: Path) -> Data:
 
 ### A new template format
 
-`src/templify/writers.py`: a class built from the template path that implements the `Writer` protocol, i.e. a `write(context, filepath)` method.
+`templify/writers.py` (in [templify-core](https://github.com/aaltatan/templify-core)): a class built from the template path that implements the `Writer` protocol, i.e. a `write(context, filepath)` method.
 
 ```python
 class Writer(Protocol):
@@ -1076,7 +1076,7 @@ A format that needs validation can extend `TextWriter` and override `render`, th
 
 ### A new store
 
-`src/templify/stores.py`: a class built from `(path, table, columns)` that implements the `Store` protocol (`init`, `add`, `all`, `get`, `update`, `delete`, `migrate`), registered on `stores`. `columns` are `Column(name, type, format)` from the schema's top-level properties. File-based stores can extend `_FileStore` and only read and save the rows, the way `JsonStore` does:
+`templify/stores.py` (in [templify-core](https://github.com/aaltatan/templify-core)): a class built from `(path, table, columns)` that implements the `Store` protocol (`init`, `add`, `all`, `get`, `update`, `delete`, `migrate`), registered on `stores`. `columns` are `Column(name, type, format)` from the schema's top-level properties. File-based stores can extend `_FileStore` and only read and save the rows, the way `JsonStore` does:
 
 ```python
 @stores.store("csv")
@@ -1133,23 +1133,23 @@ vhs docs/demo/each.tape && vhs docs/demo/schema.tape && vhs docs/demo/schema-lis
 
 ### Project structure
 
+The domain (writers, stores, the Jinja environment, filter rules) lives in
+[templify-core](https://github.com/aaltatan/templify-core), imported as `templify` and shared
+with the web app. This repository is only the command line on top of it.
+
 ```text
-src/templify/
-├── writers.py           # Writer protocol, WriterRegistry, Docx/Text/Json writers,
-│                        #   write_single / write_multiple, file naming
-├── stores.py            # Store protocol, StoreRegistry, sqlite/xlsx/json/jsonl stores
-└── cli/
-    ├── cli.py           # the commands
-    ├── help.py          # long --help texts
-    └── dependencies/
-        ├── data.py      # -d, --order, --filter, --group-by pipeline
-        ├── store.py     # -s + store PATH, store error reporting
-        ├── template.py  # -t (picks the writer) and -o
-        └── console.py   # rich console
+src/templify_cli/
+├── cli.py               # the commands
+├── help.py              # long --help texts
+└── dependencies/
+    ├── data.py          # -d, --order, --filter, --group-by pipeline
+    ├── store.py         # -s + store PATH, store error reporting
+    ├── template.py      # -t (picks the writer) and -o
+    └── console.py       # rich console
 tests/
-├── test_writers.py
-├── test_stores.py
-└── test_cli.py          # end-to-end user scenarios
+├── test_cli.py          # end-to-end user scenarios
+├── test_environment.py  # templates rendered through the CLI
+└── test_docs.py         # runs every command in the docs
 ```
 
 ## License
