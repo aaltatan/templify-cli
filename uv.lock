@@ -1709,7 +1709,7 @@ requires-dist = [
     { name = "pyspecification", specifier = ">=4.1.1" },
     { name = "rich", specifier = ">=15.0.0" },
     { name = "schemify-cli", specifier = ">=0.5.1" },
-    { name = "templify-core", editable = "../../python-packages/templify" },
+    { name = "templify-core", specifier = ">=0.1.0" },
     { name = "typer", specifier = ">=0.29.2" },
     { name = "typer-di", specifier = ">=0.1.5" },
     { name = "typer-swissknife", specifier = ">=0.2.0" },
@@ -1729,7 +1729,7 @@ docs = [{ name = "mkdocs-material", specifier = ">=9.8.2" }]
 [[package]]
 name = "templify-core"
 version = "0.1.0"
-source = { editable = "../../python-packages/templify" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docxtpl" },
     { name = "jinja-types" },
@@ -1739,26 +1739,9 @@ dependencies = [
     { name = "pyrecords" },
     { name = "pyspecification" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "docxtpl", specifier = ">=0.20.2" },
-    { name = "jinja-types", specifier = ">=0.2.0" },
-    { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "jsonschema", specifier = ">=4.26.0" },
-    { name = "openpyxl", specifier = ">=3.1.5" },
-    { name = "pyrecords", specifier = ">=0.2.0" },
-    { name = "pyspecification", specifier = ">=4.1.1" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=2.4.1" },
-    { name = "pytest", specifier = ">=9.2.0" },
-    { name = "python-docx" },
-    { name = "ruff", specifier = ">=0.17.4" },
-    { name = "types-jsonschema" },
-    { name = "types-openpyxl" },
+sdist = { url = "https://files.pythonhosted.org/packages/81/f6/3018cf9b4b4bd2b033ca6cab2894a843cde084c98d323970acc4635b0724/templify_core-0.1.0.tar.gz", hash = "sha256:55789f25b120ea0d8465caecacbffaf9097914f926f9388d98233a73bf2b4fa9", size = 25088, upload-time = "2026-12-02T08:12:30.906Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6e/0a/7f18fdeaf29e5055abf6f9e85d8fc8dc1fa798a1af14538d381fcc117509/templify_core-0.1.0-py3-none-any.whl", hash = "sha256:a92598a793728ec4ad9fdecd67b3187db08349d7ed70e7db6212b02e536cf694", size = 26074, upload-time = "2026-12-02T08:12:29.541Z" },
 ]
 
 [[package]]

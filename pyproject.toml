@@ -44,11 +44,6 @@ dependencies = [
     "typer-di>=0.1.5",
     "typer-swissknife>=0.2.0",
 ]
-
-[tool.uv.sources]
-# shortcut: local checkout until templify-core is on PyPI, drop this before publishing
-templify-core = { path = "../../python-packages/templify", editable = true }
-
 [project.urls]
 Homepage = "https://github.com/aaltatan/templify"
 Documentation = "https://aaltatan.github.io/templify/"
