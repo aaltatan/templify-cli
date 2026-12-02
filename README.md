@@ -1,8 +1,8 @@
-# templify
+# templify-cli
 
 A command line tool that fills document templates with data.
 
-**Documentation: [aaltatan.github.io/templify](https://aaltatan.github.io/templify/)**:
+**Documentation: [aaltatan.github.io/templify-cli](https://aaltatan.github.io/templify-cli/)**:
 a step-by-step guide, real-world recipes and the full reference.
 
 Point it at a **template** (Word, text, Markdown, HTML or JSON) and a **data source**: an Excel or JSON file, or a JSON Schema that templify asks you to fill. templify renders one file per row, one file with every row in it, or one file from a single object. Before rendering, you can **order**, **filter** and **group** the data.
@@ -270,7 +270,7 @@ offers/
 └── 4 - Omar.docx
 ```
 
-![templify render --each](https://raw.githubusercontent.com/aaltatan/templify/main/docs/demo/each.gif)
+![templify render --each](https://raw.githubusercontent.com/aaltatan/templify-cli/main/docs/demo/each.gif)
 
 #### One object (`--object`)
 
@@ -281,7 +281,7 @@ templify render -t letter.docx -s person.schema.json --object   # asks for the f
 
 With `-s`, [schemify](https://github.com/aaltatan/schemify-cli) asks for the fields:
 
-![templify render --object](https://raw.githubusercontent.com/aaltatan/templify/main/docs/demo/schema.gif)
+![templify render --object](https://raw.githubusercontent.com/aaltatan/templify-cli/main/docs/demo/schema.gif)
 
 ### `filters` (`f`)
 
@@ -361,7 +361,7 @@ Manage the records kept in a store file: `init`, `add`, `list`, `get`, `search`,
 - `-d` / `--data`: a data file. The reader is chosen from its extension, ignoring case.
 - `-s` / `--schema`: a JSON Schema file. [schemify](https://github.com/aaltatan/schemify-cli) asks for the data matching it: a list (keep answering until you say **No**), or one object with `--object`.
 
-![templify render -s](https://raw.githubusercontent.com/aaltatan/templify/main/docs/demo/schema-list.gif)
+![templify render -s](https://raw.githubusercontent.com/aaltatan/templify-cli/main/docs/demo/schema-list.gif)
 
 Data files for the default mode and `--each` hold a **list of objects**:
 

@@ -9,7 +9,7 @@ You do **not** need Word installed to render.
 
 ## A letter per row
 
-[`examples/offer.docx`](https://github.com/aaltatan/templify/blob/main/examples/offer.docx):
+[`examples/offer.docx`](https://github.com/aaltatan/templify-cli/blob/main/examples/offer.docx):
 
 ```text
 Job offer
@@ -60,7 +60,7 @@ Write each `{%p %}` and `{%tr %}` tag **alone** in its own paragraph or row.
 ## All rows in one document
 
 One Word file with a page per person, ready to print in one go.
-[`examples/all-offers.docx`](https://github.com/aaltatan/templify/blob/main/examples/all-offers.docx):
+[`examples/all-offers.docx`](https://github.com/aaltatan/templify-cli/blob/main/examples/all-offers.docx):
 
 ```text
 {%p for e in objects %}
@@ -82,7 +82,7 @@ alternative is `{{ page_break }}` at the end of a line.
 
 ## A table row per record
 
-[`examples/staff-table.docx`](https://github.com/aaltatan/templify/blob/main/examples/staff-table.docx)
+[`examples/staff-table.docx`](https://github.com/aaltatan/templify-cli/blob/main/examples/staff-table.docx)
 has a 4-row table:
 
 | Name | Department | City | Salary |
@@ -102,7 +102,7 @@ person. The header row and the table style stay as you designed them.
 
 ## One record
 
-[`examples/certificate.docx`](https://github.com/aaltatan/templify/blob/main/examples/certificate.docx)
+[`examples/certificate.docx`](https://github.com/aaltatan/templify-cli/blob/main/examples/certificate.docx)
 uses `object`:
 
 ```text

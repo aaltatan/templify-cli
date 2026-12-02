@@ -1,8 +1,8 @@
-site_name: templify
+site_name: templify-cli
 site_description: Fill Word, text, Markdown, HTML and JSON templates with Excel or JSON data, from the command line.
-site_url: https://aaltatan.github.io/templify/
-repo_url: https://github.com/aaltatan/templify
-repo_name: aaltatan/templify
+site_url: https://aaltatan.github.io/templify-cli/
+repo_url: https://github.com/aaltatan/templify-cli
+repo_name: aaltatan/templify-cli
 edit_uri: edit/main/docs/
 copyright: GPL-3.0-or-later
 
@@ -96,6 +96,6 @@ markdown_extensions:
 extra:
   social:
     - icon: fontawesome/brands/github
-      link: https://github.com/aaltatan/templify
+      link: https://github.com/aaltatan/templify-cli
     - icon: fontawesome/brands/python
       link: https://pypi.org/project/templify-cli/

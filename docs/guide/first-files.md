@@ -2,7 +2,7 @@
 
 This page takes you from nothing to text, Markdown and Word files in a few minutes.
 Open a terminal in the
-[`examples/`](https://github.com/aaltatan/templify/tree/main/examples) folder.
+[`examples/`](https://github.com/aaltatan/templify-cli/tree/main/examples) folder.
 
 ## The data
 

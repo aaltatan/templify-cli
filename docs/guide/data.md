@@ -72,7 +72,7 @@ CSV and other formats are not read directly. Open a CSV in Excel and save it as
 
 No data file? Give a [JSON Schema](https://json-schema.org), and templify asks for each
 record with [schemify](https://github.com/aaltatan/schemify-cli).
-[`examples/person.schema.json`](https://github.com/aaltatan/templify/blob/main/examples/person.schema.json):
+[`examples/person.schema.json`](https://github.com/aaltatan/templify-cli/blob/main/examples/person.schema.json):
 
 ```json
 {

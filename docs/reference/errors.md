@@ -84,5 +84,5 @@ empty string. Check new templates once.
 
 ## Still stuck
 
-Open an [issue](https://github.com/aaltatan/templify/issues) with the command, the
+Open an [issue](https://github.com/aaltatan/templify-cli/issues) with the command, the
 message, and a small template and data file that show the problem.

@@ -41,6 +41,6 @@ not apply.
 ## Conventions
 
 - Commands are shown as you would type them inside the
-  [`examples/`](https://github.com/aaltatan/templify/tree/main/examples) folder.
+  [`examples/`](https://github.com/aaltatan/templify-cli/tree/main/examples) folder.
 - `$` at the start of a line marks a command when its output is shown under it.
 - Paths in output are shortened to `...`.

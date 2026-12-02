@@ -74,7 +74,7 @@ The complete list is in the [Type filters reference](../reference/types.md).
 ## Arabic
 
 The `ar.` namespace handles Arabic numbers, dates and text.
-[`examples/salary-certificate.md`](https://github.com/aaltatan/templify/blob/main/examples/salary-certificate.md):
+[`examples/salary-certificate.md`](https://github.com/aaltatan/templify-cli/blob/main/examples/salary-certificate.md):
 
 ```jinja
 # شهادة راتب

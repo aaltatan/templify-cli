@@ -45,10 +45,10 @@ dependencies = [
     "typer-swissknife>=0.2.0",
 ]
 [project.urls]
-Homepage = "https://github.com/aaltatan/templify"
-Documentation = "https://aaltatan.github.io/templify/"
-Repository = "https://github.com/aaltatan/templify"
-Issues = "https://github.com/aaltatan/templify/issues"
+Homepage = "https://github.com/aaltatan/templify-cli"
+Documentation = "https://aaltatan.github.io/templify-cli/"
+Repository = "https://github.com/aaltatan/templify-cli"
+Issues = "https://github.com/aaltatan/templify-cli/issues"
 
 [project.scripts]
 templify = "templify_cli.cli:main"

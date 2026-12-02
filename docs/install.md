@@ -63,8 +63,8 @@ renamed commands and options.
 ## Run from a clone
 
 ```text
-git clone https://github.com/aaltatan/templify
-cd templify
+git clone https://github.com/aaltatan/templify-cli
+cd templify-cli
 uv sync
 uv run templify --help
 ```
@@ -72,10 +72,10 @@ uv run templify --help
 ## The example files
 
 Every `templify` command in this documentation runs against the files in the
-[`examples/`](https://github.com/aaltatan/templify/tree/main/examples) folder of the
+[`examples/`](https://github.com/aaltatan/templify-cli/tree/main/examples) folder of the
 repository. Clone the repository (or download the folder) and run the commands from
 inside it:
 
 ```text
-cd templify/examples
+cd templify-cli/examples
 ```

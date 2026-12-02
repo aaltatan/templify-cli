@@ -1,7 +1,7 @@
 # Recipes
 
 Complete, real-world jobs. Every template and data file used here is in
-[`examples/`](https://github.com/aaltatan/templify/tree/main/examples).
+[`examples/`](https://github.com/aaltatan/templify-cli/tree/main/examples).
 
 ## Offer letters for new hires
 
@@ -27,7 +27,7 @@ new-hires/
 
 **Job:** a personal welcome email for each person, skipping the ones with no address.
 
-[`email.txt`](https://github.com/aaltatan/templify/blob/main/examples/email.txt):
+[`email.txt`](https://github.com/aaltatan/templify-cli/blob/main/examples/email.txt):
 
 ```jinja
 To: {{ email }}
@@ -154,7 +154,7 @@ templify render --object -s person.schema.json --store certificates.sqlite --id 
 **Job:** hand the employee sheet to a developer or an API as JSON.
 
 One line of template is enough
-([`all.json`](https://github.com/aaltatan/templify/blob/main/examples/all.json)):
+([`all.json`](https://github.com/aaltatan/templify-cli/blob/main/examples/all.json)):
 
 ```bash
 templify render -t all.json -d employees.xlsx -o export -f employees --order name
@@ -163,7 +163,7 @@ templify render -t all.json -d employees.xlsx -o export -f employees --order nam
 Excel date cells come out as ISO date and time: `"hired": "2024-02-10T00:00:00"`. To
 write the day only, choose the order of the keys, or leave columns out, write the fields
 yourself.
-[`export.json`](https://github.com/aaltatan/templify/blob/main/examples/export.json):
+[`export.json`](https://github.com/aaltatan/templify-cli/blob/main/examples/export.json):
 
 ```jinja
 [

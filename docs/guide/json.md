@@ -8,7 +8,7 @@ valid JSON, nothing is saved and the error points at the problem.
 Write every value through the `tojson` filter. It adds the quotes, escapes characters
 like `"`, and turns `None` into `null` and `True` into `true`.
 
-[`examples/profile.json`](https://github.com/aaltatan/templify/blob/main/examples/profile.json):
+[`examples/profile.json`](https://github.com/aaltatan/templify-cli/blob/main/examples/profile.json):
 
 ```jinja
 {
@@ -43,7 +43,7 @@ Template Error: Rendered output is not valid JSON: Expecting ',' delimiter: line
 
 ## The whole dataset
 
-[`examples/all.json`](https://github.com/aaltatan/templify/blob/main/examples/all.json)
+[`examples/all.json`](https://github.com/aaltatan/templify-cli/blob/main/examples/all.json)
 is one line:
 
 ```jinja

@@ -3,7 +3,7 @@ hide:
   - navigation
 ---
 
-# templify
+# templify-cli
 
 **Fill document templates with data, from the command line.**
 

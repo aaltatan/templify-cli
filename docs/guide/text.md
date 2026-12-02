@@ -6,7 +6,7 @@
 ## Text
 
 Good for emails, messages, config files, SQL, CSV: anything that is plain text.
-[`examples/email.txt`](https://github.com/aaltatan/templify/blob/main/examples/email.txt):
+[`examples/email.txt`](https://github.com/aaltatan/templify-cli/blob/main/examples/email.txt):
 
 ```jinja
 To: {{ email }}
@@ -45,7 +45,7 @@ templify render -t team.md -d employees.xlsx -o reports --order -salary
 
 ## HTML
 
-[`examples/department.html`](https://github.com/aaltatan/templify/blob/main/examples/department.html):
+[`examples/department.html`](https://github.com/aaltatan/templify-cli/blob/main/examples/department.html):
 
 ```jinja
 <!DOCTYPE html>

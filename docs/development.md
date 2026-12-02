@@ -1,8 +1,8 @@
 # Development
 
 ```text
-git clone https://github.com/aaltatan/templify
-cd templify
+git clone https://github.com/aaltatan/templify-cli
+cd templify-cli
 uv sync
 uv run pytest
 uvx ruff check src tests
