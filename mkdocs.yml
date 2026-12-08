@@ -4,7 +4,7 @@ site_url: https://aaltatan.github.io/templify-cli/
 repo_url: https://github.com/aaltatan/templify-cli
 repo_name: aaltatan/templify-cli
 edit_uri: edit/main/docs/
-copyright: GPL-3.0-or-later
+copyright: MIT
 
 # docs/demo holds the vhs sources of the GIFs, docs/plans the internal roadmap
 exclude_docs: |

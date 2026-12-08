@@ -83,4 +83,4 @@ trusted publishing, and creates a GitHub release.
 ## License
 
 templify is free software, released under the
-[GNU General Public License v3.0 or later](https://www.gnu.org/licenses/gpl-3.0.html).
+[MIT License](https://github.com/aaltatan/templify-cli/blob/main/LICENSE).
